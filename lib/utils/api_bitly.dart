@@ -1,14 +1,16 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:flutree/CONSTANTS.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import '../PRIVATE.dart';
+
 import '../model/bitly_click_summary_model.dart';
 import '../model/bitly_shorten_model.dart';
 
 const authority = 'https://api-ssl.bitly.com/v4';
 
 class BitlyApi {
+  
   static Future<BitlyShortenModel> shorten({String? url}) async {
     var jsonBody = {
       "long_url": url,

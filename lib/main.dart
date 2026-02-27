@@ -15,7 +15,11 @@ import 'views/profilebuilder/editing_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  try {
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  } on FirebaseException catch (e) {
+    if (e.code != 'duplicate-app') rethrow;
+  }
   await Hive.initFlutter();
   await Hive.openBox(kMainBoxName);
   MobileAds.instance.initialize();

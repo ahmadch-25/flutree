@@ -12,31 +12,31 @@ dependencies:
   flutter:
     sdk: flutter
 
-  google_fonts: ^3.0.1
+  google_fonts: ^8.0.2
   font_awesome_flutter: ^10.1.0
   url_launcher: ^6.0.3
-  dough: ^1.0.1
-  fluttertoast: ^8.0.6
-  flutter_markdown: ^0.6.9+1
-  firebase_core: ^1.0.4
-  google_mobile_ads: ^2.0.0
-  firebase_auth: ^3.0.1
-  google_sign_in: ^5.0.2
-  cloud_firestore: ^3.1.10
-  firebase_storage: ^10.0.1
-  firebase_analytics: ^9.1.2
-  firebase_dynamic_links: ^4.1.0
-  image_picker: ^0.8.0+3
-  dotted_border: ^2.0.0
-  share_plus: ^4.0.4
-  package_info_plus: ^1.0.0
+  dough: ^2.0.0
+  fluttertoast: ^9.0.0
+  flutter_markdown: ^0.7.7+1
+  firebase_core: ^3.15.2
+  google_mobile_ads: ^7.0.0
+  firebase_auth: ^5.7.0
+  google_sign_in: ^7.2.0
+  cloud_firestore: ^5.6.12
+  firebase_storage: ^12.4.10
+  firebase_analytics: ^11.6.0
+  firebase_dynamic_links: ^6.1.10
+  image_picker: ^1.2.1
+  dotted_border: ^3.1.0
+  share_plus: ^12.0.1
+  package_info_plus: ^9.0.0
   qr_flutter: ^4.0.0
-  dio: ^4.0.0
+  dio: ^5.9.1
   hive: ^2.0.6
   hive_flutter: ^1.1.0
 
 dev_dependencies:
-  flutter_lints: ^2.0.1
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
 

@@ -8,6 +8,8 @@ class QrPage extends StatelessWidget {
   const QrPage({Key? key, this.url}) : super(key: key);
   final String? url;
 
+  String get _safeUrl => url == null || url!.isEmpty ? 'example.com' : url!;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,8 +35,8 @@ class QrPage extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(40.0),
               child: Center(
-                child: QrImage(
-                  data: 'https://$url',
+                child: QrImageView(
+                  data: 'https://${_safeUrl}',
                 ),
               ),
             ),
@@ -44,9 +46,9 @@ class QrPage extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
             child: LinkContainer(
               child: GestureDetector(
-                  onTap: () => launchURL(context, 'https://$url'),
+                  onTap: () => launchURL(context, 'https://${_safeUrl}'),
                   child: Text(
-                    'https://$url',
+                    'https://${_safeUrl}',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       decorationStyle: TextDecorationStyle.dotted,

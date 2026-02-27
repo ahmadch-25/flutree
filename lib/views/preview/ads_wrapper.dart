@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '../../PRIVATE.dart';
 import '../../constants.dart';
 import 'preview_app_page.dart';
+import '../../constants.dart';
 
 class PreviewPage extends StatefulWidget {
   const PreviewPage({Key? key}) : super(key: key);
@@ -20,7 +20,8 @@ class _PreviewPageState extends State<PreviewPage> {
 
   void createExitAd() {
     InterstitialAd.load(
-        adUnitId: kInterstitialPreviewUnitId,
+        // adUnitId: kInterstitialPreviewUnitId,
+        adUnitId: 'ca-app-pub-3940256099942544/1033173712',
         adLoadCallback: InterstitialAdLoadCallback(
           onAdLoaded: (ad) {
             _exitAd = ad;

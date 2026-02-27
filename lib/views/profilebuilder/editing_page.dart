@@ -578,9 +578,15 @@ class _EditPageState extends State<EditPage> {
                           scale: 0.97,
                           child: Opacity(
                             opacity: .75,
-                            child: DottedBorder(
-                              dashPattern: const [6, 5],
-                              color: Theme.of(context).iconTheme.color!,
+                            child: 
+                            DottedBorder(  
+                              options: RectDottedBorderOptions(
+                                  dashPattern: const [6, 5],
+                                color: Theme.of(context).iconTheme.color!,
+                              ),               
+                              
+                              
+                              
                               child: Card(
                                 color: Theme.of(context).canvasColor,
                                 margin: EdgeInsets.zero,
@@ -627,6 +633,7 @@ class _EditPageState extends State<EditPage> {
                                 ),
                               ),
                             ),
+                          
                           ),
                         ),
                       ),

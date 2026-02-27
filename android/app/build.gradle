@@ -1,3 +1,9 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'dev.flutter.flutter-gradle-plugin'          // Flutter Gradle plugin
+    id 'com.google.gms.google-services' // firebase
+}
 def localProperties = new Properties()
 def localPropertiesFile = rootProject.file('local.properties')
 if (localPropertiesFile.exists()) {
@@ -6,10 +12,6 @@ if (localPropertiesFile.exists()) {
     }
 }
 
-def flutterRoot = localProperties.getProperty('flutter.sdk')
-if (flutterRoot == null) {
-    throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
-}
 
 def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
 if (flutterVersionCode == null) {
@@ -21,10 +23,11 @@ if (flutterVersionName == null) {
     flutterVersionName = '1.0'
 }
 
-apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
-apply plugin: 'com.google.gms.google-services'
+// the plugins block above replaces these imperative applies
+//apply plugin: 'com.android.application'
+//apply plugin: 'kotlin-android'
+//apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
+//apply plugin: 'com.google.gms.google-services'
 
 def keystoreProperties = new Properties()
    def keystorePropertiesFile = rootProject.file('key.properties')
@@ -33,7 +36,12 @@ def keystoreProperties = new Properties()
    }
 
 android {
-    compileSdkVersion 31
+    compileSdkVersion 36
+    namespace "com.iqmal.linktreeflutter"
+    buildFeatures {
+        buildConfig true
+    }
+
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -43,14 +51,23 @@ android {
         disable 'InvalidPackage'
     }
 
-    defaultConfig {
-        
-        applicationId "com.iqmal.linktreeflutter"
-        minSdkVersion 21
-        targetSdkVersion 31
-        versionCode flutterVersionCode.toInteger()
-        versionName flutterVersionName
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    defaultConfig {
+    applicationId "com.iqmal.linktreeflutter"
+    minSdkVersion flutter.minSdkVersion          // works once plugin is applied
+    // → or `minSdkVersion 21`
+    targetSdkVersion 36
+    versionCode flutterVersionCode?.toInteger() ?: 1
+    versionName flutterVersionName ?: "1.0"
+}
 
     signingConfigs {
        release {
@@ -73,8 +90,6 @@ flutter {
 }
 
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     // implementation platform('com.google.firebase:firebase-bom:26.1.0')
     // implementation 'com.google.firebase:firebase-analytics:17.5.0'
-
 }

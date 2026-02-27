@@ -5,8 +5,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
-
-import '../../PRIVATE.dart';
 import '../../constants.dart';
 import '../../model/my_user.dart';
 import '../../utils/copy_link.dart';
@@ -42,7 +40,8 @@ class _ShareProfileState extends State<ShareProfile> {
 
   void _createPotraitBannerAd() {
     _bannerAdPotrait = BannerAd(
-      adUnitId: kShareBannerUnitId,
+      // adUnitId: kShareBannerUnitId,
+      adUnitId: 'ca-app-pub-3940256099942544/6300978111',
       size: AdSize.largeBanner,
       request: const AdRequest(),
       listener: BannerAdListener(
@@ -65,7 +64,8 @@ class _ShareProfileState extends State<ShareProfile> {
 
   void _createLandscapeBannerAd() {
     _bannerAdLandscape = BannerAd(
-      adUnitId: kShareBannerUnitId,
+      // adUnitId: kShareLandscapeBannerUnitId,  
+      adUnitId: 'ca-app-pub-3940256099942544/6300978111',    
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
@@ -322,7 +322,8 @@ class ProfileQrCode extends StatelessWidget {
               settings: const RouteSettings(name: 'QrCodePage'),
               builder: (context) => QrPage(url: profileLink)),
         ),
-        child: QrImage(
+        child: QrImageView(
+            
           data: 'https://$profileLink',
           size: 210,
           embeddedImage: const AssetImage(
